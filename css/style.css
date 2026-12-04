@@ -1,0 +1,244 @@
+/* Farben für Normal */
+:root {
+    --background-light: #faf3ddff;
+    --background-medium: #daded6ff;
+    --background-dark: #c8d5b9ff;
+    --text: #8a3033ff;
+    --accent-main: #8a3033ff;
+    --accent-secound: #823329ff;
+}
+
+/* Farben für Dark Mode */
+body.dark-mode {
+    --background-light: #2b322bff;
+    --background-medium: #1f241fff;
+    --background-dark: #151915ff;
+    --text: #f3e9d2ff;
+    --accent-main: #e07a7dff;
+    --accent-secound: #d47b6eff;
+}
+
+body {
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    color: var(--text);
+    background-color: var(--background-light);
+    padding: 0;
+    margin: 0;
+}
+
+/* Standard Link */
+a {
+    text-decoration: underline;
+    color: var(--accent-secound);
+}
+
+a:hover {
+    text-decoration: underline dotted;
+}
+
+
+header {
+    background-color: var(--background-dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    margin-bottom: 10px;
+    position: sticky;
+    top: 0;
+}
+
+/* Navigationsleiste oben */
+header nav {
+    display: flex;
+    justify-content: space-evenly;
+}
+
+header nav a {
+    color: var(--accent-secound);
+    padding: 0px 10px;
+    text-decoration: none;
+}
+
+header nav a:hover {
+    color: var(--accent-main);
+    text-decoration: underline;
+}
+
+button {
+    background-color: var(--background-dark);
+    color: var(--accent-secound);
+    border: 1px solid var(--accent-secound);
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+button:hover {
+    background-color: var(--background-medium);
+    color: var(--accent-main);
+}
+
+section {
+    display: flex;
+    justify-content: center;
+    padding-bottom: 100px;
+    margin: 0
+}
+
+/* Navigationsbox auf Startseite */
+.nav-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    padding: 5px;
+    margin: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--accent-secound);
+}
+
+.nav-box a {
+    color: var(--accent-secound);
+    text-decoration: none;
+    background-color: var(--background-dark);
+    padding: 20px;
+    margin: 5px;
+    border-radius: 5px;
+    width: 200px;
+    height: 70px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    font-size: 1.5em;
+}
+
+.nav-box a:hover {
+    background-color: var(--background-medium);
+    color: var(--accent-main);
+}
+
+footer {
+    background-color: var(--background-dark);
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    margin-top: 20px;
+}
+
+footer p, footer a {
+    margin: 10px;
+}
+
+small {
+    margin: 5px;
+    padding: 5px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 5em;
+    margin-bottom: 0;
+    margin-top: 100px;
+}
+
+h2 {
+    margin: 0;
+}
+
+h3 {
+    margin: 10px;
+}
+
+p {
+    margin-top: 10px;
+}
+
+/* Tabelle */
+table {
+    border-collapse: collapse;
+    width: 80%;
+    margin: 10px;
+    padding: 10px;
+}
+th, td {
+    padding: 10px;
+}
+td {
+    border-top: 1px solid var(--accent-main);
+    text-align: center;
+}
+
+/* Artikel aufgeteilt in Content und Media */
+article {
+    display: grid;
+    grid-template-columns: 5fr 1fr;
+    background-color: var(--background-medium);
+    padding: 10px;
+    margin: 10px;
+    border-radius: 10px;
+}
+
+/* Content Spalte in Artikel */
+.content {
+    padding: 10px;
+}
+
+/* Media Spalte in Artikel */
+.media {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.media img {
+    width: 80%;
+    height: auto;
+    border-radius: 5px;
+    margin: 10px;
+}
+
+/* Liste */
+ul {
+    padding: 0;
+    margin: 0;
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 5px;
+}
+
+.quellen-list {
+    margin-left: 20px;
+}
+
+
+/* Anpassendes Design für kleinere Bildschirme */
+@media screen and (width <= 800px) {
+    /* Navigationsbox auf Startseite nur noch 2 Spalten (statt 3) */
+    .nav-box {
+        grid-template-columns: 1fr 1fr;
+    }
+    /* Artikel Content und Media Verhältnis 1:1 (statt 5:1) */
+    article {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media screen and (width <= 600px) {
+    /* Navigationsbox auf Startseite nur noch 1 Spalte (statt 3) */
+    .nav-box {
+        grid-template-columns: 1fr;
+    }
+    /* Artikel Content und Media untereinander (statt nebeneinander) */
+    article {
+        grid-template-columns: 1fr;;
+    }
+    /* Überschriften zentriert, Text im Blocksatz */
+    h2 {
+        text-align: center;
+    }
+    p {
+        text-align: justify;
+    }
+}
